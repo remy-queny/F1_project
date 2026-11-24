@@ -219,3 +219,6 @@ __marimo__/
 
 *.parquet
 *.DS_Store
+
+# Notes personnelles d'entretien
+INTERVIEW_PREP.md
