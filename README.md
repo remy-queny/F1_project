@@ -37,6 +37,7 @@ Le traitement des données est divisé en trois couches distinctes hébergées s
 *   **Data Quality :** Intégration de tests dbt (`not_null`, `unique`) pour garantir l'intégrité de la donnée tout au long de la chaîne.
 *   **Sécurité :** Gestion stricte des variables d'environnement et des secrets de connexion, que ce soit en local (via `.streamlit/secrets.toml`) ou en production sur Streamlit Cloud.
 *   **Frontend Performant :** Tableau de bord dynamique avec KPIs et graphiques interactifs se mettant à jour automatiquement avec la couche Gold.
+*   **Agent IA F1 (V2) :** Bulle de chat flottante (`IA`) en bas à droite propulsée par Gemini (`google-genai`). L'agent interroge exclusivement en lecture seule les 5 tables Gold via DuckDB SQL (aucune source extérieure).
 
 ---
 
@@ -63,10 +64,12 @@ Créer un dossier `.streamlit` à la racine et y ajouter un fichier `secrets.tom
 
 ```toml
 AZURE_STORAGE_CONNECTION_STRING = "DefaultEndpointsProtocol=https;AccountName=..."
+GEMINI_API_KEY = "AIza..." # Optionnel : pour activer l'agent IA Gemini (Google AI Studio)
+# GEMINI_MODEL = "gemini-3.5-flash-lite" # Optionnel : bascule auto vers 3.6-flash → 3.8-flash → gemini-helium en cas de 503
 ```
 
 **4. Lancer l'application**
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
 ```

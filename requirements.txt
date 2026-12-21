@@ -7,3 +7,4 @@ streamlit==1.59.2
 pyarrow==24.0.0
 fsspec==2026.6.0
 adlfs==2026.5.0
+google-genai==3.12.0

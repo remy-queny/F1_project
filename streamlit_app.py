@@ -3,6 +3,8 @@ import pandas as pd
 import requests
 import streamlit as st
 
+from f1_chat_ui import render_f1_chat_widget
+
 
 # =============================================================================
 # CONFIGURATION ET STYLE
@@ -1466,6 +1468,15 @@ try:
         </div>
         """,
         unsafe_allow_html=True,
+    )
+
+    # =========================================================================
+    # AGENT IA F1 (BULLE FLOTTANTE EN BAS À DROITE)
+    # =========================================================================
+    render_f1_chat_widget(
+        data_dict=data_dict,
+        season_hint=current_season,
+        sources_info=sources_info,
     )
 
 except Exception as error:
