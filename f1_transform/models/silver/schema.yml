@@ -36,3 +36,54 @@ models:
         description: "Nationalite du pilote."
         data_tests:
           - not_null
+
+  - name: silver_driver_standings
+    description: "Classement nettoye des pilotes de la saison actuelle."
+    columns:
+      - name: id_pilote
+        description: "Identifiant unique du pilote."
+        data_tests:
+          - unique
+          - not_null
+      - name: points
+        description: "Total des points marques dans la saison."
+        data_tests:
+          - not_null
+
+  - name: silver_constructor_standings
+    description: "Classement nettoye des constructeurs de la saison actuelle."
+    columns:
+      - name: id_constructeur
+        description: "Identifiant unique du constructeur."
+        data_tests:
+          - unique
+          - not_null
+      - name: points
+        description: "Total des points marques par l'ecurie."
+        data_tests:
+          - not_null
+
+  - name: silver_races
+    description: "Calendrier nettoye des Grands Prix de la saison actuelle."
+    columns:
+      - name: manche
+        description: "Numero de la manche dans la saison."
+        data_tests:
+          - unique
+          - not_null
+      - name: nom_grand_prix
+        description: "Nom officiel du Grand Prix."
+        data_tests:
+          - not_null
+
+  - name: silver_race_results
+    description: "Resultats détaillés nettoyes par course et par pilote."
+    columns:
+      - name: manche
+        description: "Numero de la manche."
+        data_tests:
+          - not_null
+      - name: id_pilote
+        description: "Identifiant du pilote."
+        data_tests:
+          - not_null

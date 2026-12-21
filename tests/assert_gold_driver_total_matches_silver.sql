@@ -6,7 +6,7 @@ WITH silver_total AS (
 ),
 
 gold_total AS (
-    SELECT coalesce(sum(nombre_pilotes), 0) AS total
+    SELECT coalesce(sum(nombre_de_pilotes), 0) AS total
     FROM {{ ref('gold_drivers_by_country') }}
 )
 

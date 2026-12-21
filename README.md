@@ -13,9 +13,9 @@ Il démontre la mise en place d'une **architecture Medallion** rigoureuse, assoc
 
 Le traitement des données est divisé en trois couches distinctes hébergées sur **Azure Data Lake** au format optimisé **Parquet** :
 
-*  **Couche Bronze (Ingestion) :** Récupération des données brutes depuis l'API publique (Jolpi F1) via une **Azure Function** développée en Python.
-*  **Couche Silver (Nettoyage) :** Transformation, typage et nettoyage des données via **dbt** et **DuckDB**. Application stricte de règles métiers (ex: filtrage et suppression automatique des pilotes ne possédant pas de numéro de course permanent).
-*  **Couche Gold (Agrégation) :** Création de tables prêtes pour l'analyse, avec des indicateurs métiers calculés (ex: regroupement des pilotes par nationalité).
+*  **Couche Bronze (Ingestion) :** Récupération des données brutes depuis l'API publique (Jolpi F1) via une **Azure Function** développée en Python (`drivers`, `driver_standings`, `constructor_standings`, `races`, `race_results`).
+*  **Couche Silver (Nettoyage) :** Transformation, typage et nettoyage des données via **dbt** et **DuckDB** (`silver_drivers`, `silver_driver_standings`, `silver_constructor_standings`, `silver_races`, `silver_race_results`).
+*  **Couche Gold (Agrégation) :** Création de tables prêtes pour l'analyse et le dashboard (`gold_drivers_by_country`, `gold_driver_standings`, `gold_constructor_standings`, `gold_season_races`, `gold_race_results_detail`).
 
 ---
 

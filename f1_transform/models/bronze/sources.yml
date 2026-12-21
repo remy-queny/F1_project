@@ -6,3 +6,15 @@ sources:
       - name: drivers_latest
         config:
           external_location: "azure://bronze/drivers/drivers_latest.parquet"
+      - name: driver_standings_latest
+        config:
+          external_location: "azure://bronze/standings/driver_standings_latest.parquet"
+      - name: constructor_standings_latest
+        config:
+          external_location: "azure://bronze/standings/constructor_standings_latest.parquet"
+      - name: races_latest
+        config:
+          external_location: "azure://bronze/races/races_latest.parquet"
+      - name: race_results_latest
+        config:
+          external_location: "azure://bronze/results/race_results_latest.parquet"

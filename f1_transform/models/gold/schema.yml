@@ -15,3 +15,54 @@ models:
         description: "Le nombre total de pilotes pour cette nationalite."
         data_tests:
           - not_null
+
+  - name: gold_driver_standings
+    description: "Classement enrichi des pilotes de la saison actuelle (points, victoires, podiums, ecart au leader)."
+    columns:
+      - name: id_pilote
+        description: "Identifiant unique du pilote."
+        data_tests:
+          - unique
+          - not_null
+      - name: points
+        description: "Total des points marques."
+        data_tests:
+          - not_null
+
+  - name: gold_constructor_standings
+    description: "Classement enrichi des constructeurs de la saison actuelle (points, victoires, podiums, part des points)."
+    columns:
+      - name: id_constructeur
+        description: "Identifiant unique du constructeur."
+        data_tests:
+          - unique
+          - not_null
+      - name: points
+        description: "Total des points marques par l'ecurie."
+        data_tests:
+          - not_null
+
+  - name: gold_season_races
+    description: "Calendrier et synthese des courses de la saison actuelle (vainqueur, podium, pole, meilleur tour)."
+    columns:
+      - name: manche
+        description: "Numero de la manche dans la saison."
+        data_tests:
+          - unique
+          - not_null
+      - name: nom_grand_prix
+        description: "Nom du Grand Prix."
+        data_tests:
+          - not_null
+
+  - name: gold_race_results_detail
+    description: "Resultats detailles par Grand Prix avec gain de positions et statut."
+    columns:
+      - name: manche
+        description: "Numero de la manche."
+        data_tests:
+          - not_null
+      - name: id_pilote
+        description: "Identifiant du pilote."
+        data_tests:
+          - not_null
