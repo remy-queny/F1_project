@@ -222,3 +222,7 @@ __marimo__/
 # Bases DuckDB locales (dbt)
 *.duckdb
 *.duckdb.wal
+
+
+# Notes personnelles d'entretien
+INTERVIEW_PREP.md
